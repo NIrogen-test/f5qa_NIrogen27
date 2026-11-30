@@ -1,9 +1,7 @@
-from pydoc import Helper
-
 import requests
 import pytest
 from clients.api_manager import ApiManager
-from db_requester.db_client import get_db_session
+from pages.login_page import CinescopeLoginPage
 from utils.data_generator import DataGenerator
 import random
 from resources.user_creds import SuperAdminCreds
@@ -15,7 +13,9 @@ from db_requester.db_client import get_db_session
 from db_requester.db_helpers import DBHelper
 from dotenv import load_dotenv
 import os
-
+from common.tools import Tools
+from playwright.async_api import Page
+from pages.register_page import CinescopeRegisterPage
 
 load_dotenv()
 
@@ -238,6 +238,45 @@ def created_test_user(db_helper):
 def movie_data():
     return DataGenerator.generate_movie_data()
 
+
+# фикстуры для UI тестов
+
+DEFAULT_UI_TIMEOUT = 30000
+
+@pytest.fixture(scope="session")
+def browser(playwright):
+    browser = playwright.chromium.launch(headless=True)
+    yield browser
+    browser.close()
+
+@pytest.fixture(scope="function")
+def context(browser):
+    context = browser.new_context()
+    context.tracing.start(screenshots=True, snapshots=True, sources=True)
+    context.set_default_timeout(DEFAULT_UI_TIMEOUT)
+    yield context
+    log_name = f"trace_{Tools.get_timestamp()}.zip"
+    trace_path = Tools.files_dir('playwright_trace', log_name)
+    context.tracing.stop(path=trace_path)
+    context.close()
+
+@pytest.fixture(scope="function")
+def page(context):
+    page = context.new_page()
+    yield page
+    page.close()
+
+@pytest.fixture
+def register_page(page: Page) -> CinescopeRegisterPage:
+    register_page = CinescopeRegisterPage(page)
+    register_page.open()
+    return register_page
+
+@pytest.fixture
+def login_page(page: Page) -> CinescopeLoginPage:
+    login_page = CinescopeLoginPage(page)
+    login_page.open()
+    return login_page
 
 
 
