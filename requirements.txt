@@ -9,3 +9,5 @@ fastapi
 pytz
 pytest-mock
 allure-pytest
+playwright
+pytest-playwright

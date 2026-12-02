@@ -2,6 +2,7 @@ import requests
 import pytest
 from clients.api_manager import ApiManager
 from pages.login_page import CinescopeLoginPage
+from pages.review_page import CinescopeReviewPage
 from utils.data_generator import DataGenerator
 import random
 from resources.user_creds import SuperAdminCreds
@@ -16,6 +17,8 @@ import os
 from common.tools import Tools
 from playwright.async_api import Page
 from pages.register_page import CinescopeRegisterPage
+from pages.review_page import CinescopeReviewPage
+from pages.login_page import CinescopeLoginPage
 
 load_dotenv()
 
@@ -277,6 +280,25 @@ def login_page(page: Page) -> CinescopeLoginPage:
     login_page = CinescopeLoginPage(page)
     login_page.open()
     return login_page
+
+@pytest.fixture
+def review_page(page: Page) -> CinescopeReviewPage:
+    review_page = CinescopeReviewPage(page)
+    return review_page
+
+
+@pytest.fixture
+def authorized_user_ui(page, register_page, login_page):
+    email = f"testem{random.randint(1, 999999)}@email.test"
+    password = "Qwerjklf732"
+
+    register_page.open()
+    register_page.register("Test Testovich", email, password)
+
+    login_page.login(email, password)
+
+    yield {"email": email, "password": password}
+
 
 
 
