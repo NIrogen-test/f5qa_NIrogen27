@@ -1,0 +1,172 @@
+======================================== REQUEST ========================================
+[32mpytest tests/api/test_movies_api.py::TestMoviePositive::test_get_poster[movie_data0][0m
+curl -X GET 'https://api.dev-cinescope.coconutqa.ru/movies?minPrice=100&maxPrice=5000' \
+-H 'User-Agent: python-requests/2.34.2' \
+-H 'Accept-Encoding: gzip, deflate, zstd' \
+-H 'Accept: application/json' \
+-H 'Connection: keep-alive' \
+-H 'Content-Type: application/json' \
+
+
+======================================== RESPONSE ========================================
+	STATUS_CODE: [32m200[0m
+	DATA:
+{
+    "movies": [
+        {
+            "id": 22,
+            "name": "Прощай, ты шлюха не моя",
+            "description": "Девушка открывает в себе телекинетические способности и с их помощью сдает ЕГЭ",
+            "genreId": 3,
+            "imageUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_CF05Bl3sqs8q0s5LOd1ephWDHx-6C8Y0Pg&s",
+            "price": 1488,
+            "rating": 2,
+            "location": "SPB",
+            "published": true,
+            "createdAt": "2024-07-12T09:37:03.390Z",
+            "genre": {
+                "name": "Фантастика"
+            }
+        },
+        {
+            "id": 5,
+            "name": "Проща, ты шлюха не моя",
+            "description": "Внучка главной героини из первого фильма получила силу, которая и не снилась ее бабуле. Вместо того, чтобы направить телекинетические способности на получение образования она взрывает пуканы бумеров, вейпит, кринжует и считает, что это СВЭГ.",
+            "genreId": 2,
+            "imageUrl": "https://cdn1.ozone.ru/multimedia/c600/1034228334.jpg",
+            "price": 1488,
+            "rating": 4,
+            "location": "SPB",
+            "published": true,
+            "createdAt": "2024-07-12T09:43:15.986Z",
+            "genre": {
+                "name": "Комедия"
+            }
+        },
+        {
+            "id": 3,
+            "name": "Shelly Hernandez",
+            "description": "None",
+            "genreId": 1,
+            "imageUrl": "https://image.url",
+            "price": 1488,
+            "rating": 4,
+            "location": "SPB",
+            "published": true,
+            "createdAt": "2024-07-12T15:32:11.452Z",
+            "genre": {
+                "name": "Драма"
+            }
+        },
+        {
+            "id": 25,
+            "name": "Alicia Francis",
+            "description": "Movie description",
+            "genreId": 1,
+            "imageUrl": "https://image.url",
+            "price": 1488,
+            "rating": 5,
+            "location": "SPB",
+            "published": true,
+            "createdAt": "2024-08-27T07:06:17.336Z",
+            "genre": {
+                "name": "Драма"
+            }
+        },
+        {
+            "id": 14,
+            "name": "David Sandoval",
+            "description": "Пол Эджкомб не верил в чудеса. Пока не столкнулся с одним из них",
+            "genreId": 1,
+            "imageUrl": "https://www.kinopoisk.ru/u3kU04367/f0008eGp5",
+            "price": 1488,
+            "rating": 4,
+            "location": "MSK",
+            "published": true,
+            "createdAt": "2024-08-27T07:38:40.773Z",
+            "genre": {
+                "name": "Драма"
+            }
+        },
+        {
+            "id": 6,
+            "name": "Lisa Knox",
+            "description": "Аристократ на коляске нанимает в сиделки бывшего заключенного.",
+            "genreId": 3,
+            "imageUrl": "https://avatars.mds.yandex.net/get-kinopoisk-image/1946459/bf93b465-1189-4155-9dd1-cb9fb5cb1bb5/300x450",
+            "price": 1488,
+            "rating": 4.5,
+            "location": "MSK",
+            "published": true,
+            "createdAt": "2024-08-27T07:39:10.815Z",
+            "genre": {
+                "name": "Фантастика"
+            }
+        },
+        {
+            "id": 7,
+            "name": "Christopher Kelly",
+            "description": "Страх — это кандалы. Надежда — это свобода",
+            "genreId": 1,
+            "imageUrl": "https://avatars.mds.yandex.net/get-kinopoisk-image/1599028/0b76b2a2-d1c7-4f04-a284-80ff7bb709a4/300x450",
+            "price": 1488,
+            "rating": 0,
+            "location": "SPB",
+            "published": true,
+            "createdAt": "2024-08-27T07:40:10.463Z",
+            "genre": {
+                "name": "Драма"
+            }
+        },
+        {
+            "id": 8,
+            "name": "Christopher Ray",
+            "description": "Мир уже никогда не будет прежним, после того как вы увидите его глазами Форреста Гампа",
+            "genreId": 4,
+            "imageUrl": "https://avatars.mds.yandex.net/get-kinopoisk-image/1599028/3560b757-9b95-45ec-af8c-623972370f9d/300x450",
+            "price": 1488,
+            "rating": 0,
+            "location": "SPB",
+            "published": true,
+            "createdAt": "2024-08-27T07:40:53.373Z",
+            "genre": {
+                "name": "Криминал"
+            }
+        },
+        {
+            "id": 9,
+            "name": "Nicholas Hall",
+            "description": "Следующий шаг человечества станет величайшим",
+            "genreId": 1,
+            "imageUrl": "https://avatars.mds.yandex.net/get-kinopoisk-image/1600647/430042eb-ee69-4818-aed0-a312400a26bf/300x450",
+            "price": 1488,
+            "rating": 4.3,
+            "location": "SPB",
+            "published": true,
+            "createdAt": "2024-08-27T07:41:20.484Z",
+            "genre": {
+                "name": "Драма"
+            }
+        },
+        {
+            "id": 16,
+            "name": "Justin Pollard",
+            "description": "Тихиро с мамой и папой переезжает в новый дом. Заблудившись по дороге, они оказываются в странном пустынном городе, где их ждет великолепный пир.",
+            "genreId": 2,
+            "imageUrl": "https://avatars.mds.yandex.net/get-kinopoisk-image/6201401/ae3b699c-3db7-4196-a869-39b610bfe706/300x450",
+            "price": 1488,
+            "rating": 4,
+            "location": "SPB",
+            "published": true,
+            "createdAt": "2024-08-27T07:41:58.367Z",
+            "genre": {
+                "name": "Комедия"
+            }
+        }
+    ],
+    "count": 5141,
+    "page": 1,
+    "pageSize": 10,
+    "pageCount": 515
+}
+================================================================================

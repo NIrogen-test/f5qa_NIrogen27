@@ -1,0 +1,115 @@
+======================================== REQUEST ========================================
+[32mpytest tests/api/test_movies_api.py::TestMovieNegative::test_create_movie_common_user (setup)[0m
+curl -X POST 'https://auth.dev-cinescope.f5qa.ru/login' \
+-H 'User-Agent: python-requests/2.34.2' \
+-H 'Accept-Encoding: gzip, deflate, zstd' \
+-H 'Accept: application/json' \
+-H 'Connection: keep-alive' \
+-H 'Content-Type: application/json' \
+-H 'Content-Length: 53' \
+-d '{"email": "api1@gmail.com", "password": "asdqwe123Q"}' 
+
+
+======================================== RESPONSE ========================================
+	STATUS_CODE: [32m201[0m
+	DATA:
+{
+    "user": {
+        "id": "4cc5bb1c-6bf7-4928-8f2f-8cf8ff41e200",
+        "email": "api1@gmail.com",
+        "fullName": "ФИО пользователя",
+        "roles": [
+            "USER",
+            "ADMIN",
+            "SUPER_ADMIN"
+        ]
+    },
+    "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjRjYzViYjFjLTZiZjctNDkyOC04ZjJmLThjZjhmZjQxZTIwMCIsImVtYWlsIjoiYXBpMUBnbWFpbC5jb20iLCJyb2xlcyI6WyJVU0VSIiwiQURNSU4iLCJTVVBFUl9BRE1JTiJdLCJ2ZXJpZmllZCI6dHJ1ZSwiaWF0IjoxNzk0OTMzNzAzLCJleHAiOjE3OTQ5MzU1MDN9.MzQ5N8kxZU1oUI2oUYOxXXeXtFY8B6jir0lGZUcBR5A",
+    "refreshToken": "c14c3c75-aae5-488d-9ac0-db7440065bc0",
+    "expiresIn": 1794935503724
+}
+================================================================================
+
+
+======================================== REQUEST ========================================
+[32mpytest tests/api/test_movies_api.py::TestMovieNegative::test_create_movie_common_user (setup)[0m
+curl -X POST 'https://auth.dev-cinescope.f5qa.ru/user' \
+-H 'User-Agent: python-requests/2.34.2' \
+-H 'Accept-Encoding: gzip, deflate, zstd' \
+-H 'Accept: application/json' \
+-H 'Connection: keep-alive' \
+-H 'Content-Type: application/json' \
+-H 'authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjRjYzViYjFjLTZiZjctNDkyOC04ZjJmLThjZjhmZjQxZTIwMCIsImVtYWlsIjoiYXBpMUBnbWFpbC5jb20iLCJyb2xlcyI6WyJVU0VSIiwiQURNSU4iLCJTVVBFUl9BRE1JTiJdLCJ2ZXJpZmllZCI6dHJ1ZSwiaWF0IjoxNzk0OTMzNzAzLCJleHAiOjE3OTQ5MzU1MDN9.MzQ5N8kxZU1oUI2oUYOxXXeXtFY8B6jir0lGZUcBR5A' \
+-H 'Cookie: refresh_token=c14c3c75-aae5-488d-9ac0-db7440065bc0' \
+-H 'Content-Length: 180' \
+-d '{"email": "campbelllori@example.org", "fullName": "Ashley Good", "password": "A+#LBOzIeGZ0", "passwordRepeat": "A+#LBOzIeGZ0", "roles": ["USER"], "verified": true, "banned": false}' 
+
+
+======================================== RESPONSE ========================================
+	STATUS_CODE: [32m201[0m
+	DATA:
+{
+    "id": "e647097e-2067-4cb7-8208-e1518b7a1966",
+    "email": "campbelllori@example.org",
+    "fullName": "Ashley Good",
+    "verified": true,
+    "roles": [
+        "USER"
+    ],
+    "createdAt": "2026-11-17T16:41:43.927Z"
+}
+================================================================================
+
+
+======================================== REQUEST ========================================
+[32mpytest tests/api/test_movies_api.py::TestMovieNegative::test_create_movie_common_user (setup)[0m
+curl -X POST 'https://auth.dev-cinescope.f5qa.ru/login' \
+-H 'User-Agent: python-requests/2.34.2' \
+-H 'Accept-Encoding: gzip, deflate, zstd' \
+-H 'Accept: application/json' \
+-H 'Connection: keep-alive' \
+-H 'Content-Type: application/json' \
+-H 'authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjRjYzViYjFjLTZiZjctNDkyOC04ZjJmLThjZjhmZjQxZTIwMCIsImVtYWlsIjoiYXBpMUBnbWFpbC5jb20iLCJyb2xlcyI6WyJVU0VSIiwiQURNSU4iLCJTVVBFUl9BRE1JTiJdLCJ2ZXJpZmllZCI6dHJ1ZSwiaWF0IjoxNzk0OTMzNzAzLCJleHAiOjE3OTQ5MzU1MDN9.MzQ5N8kxZU1oUI2oUYOxXXeXtFY8B6jir0lGZUcBR5A' \
+-H 'Cookie: refresh_token=c14c3c75-aae5-488d-9ac0-db7440065bc0' \
+-H 'Content-Length: 65' \
+-d '{"email": "campbelllori@example.org", "password": "A+#LBOzIeGZ0"}' 
+
+
+======================================== RESPONSE ========================================
+	STATUS_CODE: [32m201[0m
+	DATA:
+{
+    "user": {
+        "id": "e647097e-2067-4cb7-8208-e1518b7a1966",
+        "email": "campbelllori@example.org",
+        "fullName": "Ashley Good",
+        "roles": [
+            "USER"
+        ]
+    },
+    "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6ImU2NDcwOTdlLTIwNjctNGNiNy04MjA4LWUxNTE4YjdhMTk2NiIsImVtYWlsIjoiY2FtcGJlbGxsb3JpQGV4YW1wbGUub3JnIiwicm9sZXMiOlsiVVNFUiJdLCJ2ZXJpZmllZCI6dHJ1ZSwiaWF0IjoxNzk0OTMzNzA0LCJleHAiOjE3OTQ5MzU1MDR9.0tkFLSOkUR1kbEye3_IBPv7jka2C1E5LWaDUgCbFPnw",
+    "refreshToken": "c4305451-64e9-4c42-b724-24385a8ceed6",
+    "expiresIn": 1794935504124
+}
+================================================================================
+======================================== REQUEST ========================================
+[32mpytest tests/api/test_movies_api.py::TestMovieNegative::test_create_movie_common_user[0m
+curl -X POST 'https://api.dev-cinescope.coconutqa.ru/movies' \
+-H 'User-Agent: python-requests/2.34.2' \
+-H 'Accept-Encoding: gzip, deflate, zstd' \
+-H 'Accept: application/json' \
+-H 'Connection: keep-alive' \
+-H 'Content-Type: application/json' \
+-H 'authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6ImU2NDcwOTdlLTIwNjctNGNiNy04MjA4LWUxNTE4YjdhMTk2NiIsImVtYWlsIjoiY2FtcGJlbGxsb3JpQGV4YW1wbGUub3JnIiwicm9sZXMiOlsiVVNFUiJdLCJ2ZXJpZmllZCI6dHJ1ZSwiaWF0IjoxNzk0OTMzNzA0LCJleHAiOjE3OTQ5MzU1MDR9.0tkFLSOkUR1kbEye3_IBPv7jka2C1E5LWaDUgCbFPnw' \
+-H 'Content-Length: 232' \
+-d '{"name": "Ethan Gordon", "imageUrl": "https://Rodriguez.url", "price": 1734, "description": "\u041e\u043f\u0438\u0441\u0430\u043d\u0438\u0435 \u0444\u0438\u043b\u044c\u043c\u0430", "location": "SPB", "published": true, "genreId": 7}' 
+
+
+======================================== RESPONSE ========================================
+	STATUS_CODE: [31m403[0m
+	DATA: [31m{
+    "message": "Forbidden resource",
+    "error": "Forbidden",
+    "statusCode": 403
+}[0m
+================================================================================
