@@ -1,1 +1,0 @@
-{"uuid": "ccd5b725-915b-45d6-992b-b4450fdddae1", "befores": [{"name": "movie_data", "status": "passed", "start": 1794933695630, "stop": 1794933695630}], "afters": [{"name": "movie_data::<lambda>", "start": 1794933695673}], "start": 1794933695630, "stop": 1794933695673}

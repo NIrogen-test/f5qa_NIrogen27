@@ -1,1 +1,0 @@
-{"uuid": "c17daf32-811c-45f2-a610-6dac58c502aa", "children": ["04e606ea-bcae-4001-afe4-9664cd06bfb8"], "befores": [{"name": "movie_id_without_authentication", "status": "passed", "start": 1794933702604, "stop": 1794933702604}], "afters": [{"name": "movie_id_without_authentication::<lambda>", "start": 1794933702873}], "start": 1794933702604, "stop": 1794933702873}

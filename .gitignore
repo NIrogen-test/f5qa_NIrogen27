@@ -11,3 +11,4 @@ __pycache__/
 *.csv
 .env
 testingnewfeatures.py
+allure-results/
