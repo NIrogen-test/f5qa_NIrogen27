@@ -13,7 +13,7 @@ class CinescopeLoginPage(BasePage):
         self.submit_button = '[data-qa-id="login_submit_button"]'
 
     def open(self):
-        self.page.goto(self.url)
+        self.open_url(self.url)
 
     def login(self, email: str, password: str):
         self.enter_text(self.email_input, email)

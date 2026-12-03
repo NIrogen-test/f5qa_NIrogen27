@@ -8,20 +8,21 @@ class CinescopeReviewPage(BasePage):
         super().__init__(page)
         self.url = f"{self.home_url}movies"
 
-        # уточни реальные data-qa-id инспектором, как делали в модуле 6 - здесь для примера
         self.review_input = '[data-qa-id="movie_review_input"]'
         self.rating_select = 'select'
         self.submit_button = '[data-qa-id="movie_review_submit_button"]'
         self.review_action_button = '[data-qa-id="movie_review_actions_button"]'
+        self.rating_button = 'button[role="combobox"]'
 
     def open(self):
-        self.page.goto(self.url)
+        self.open_url(self.url)
 
     def right_review(self, text: str, rating: str):
 
         self.enter_text(self.review_input, text)
 
-        self.page.locator(self.rating_select).select_option(rating, force=True)
+        # self.page.locator(self.rating_select).select_option(rating, force=True)
+        self.select_option(rating, self.rating_button)
 
         self.click(self.submit_button)
 

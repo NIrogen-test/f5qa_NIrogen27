@@ -113,3 +113,7 @@ class DataGenerator:
             'genre_id': 7,
             'created_at': datetime.now(),
         }
+
+    @staticmethod
+    def generate_review() -> str:
+        return faker.sentence()

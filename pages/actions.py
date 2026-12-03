@@ -17,5 +17,11 @@ class PageAction:
     def click(self, locator: str):
         self.page.click(locator)
 
+    @allure.step("")
+    def select_option(self, option:str, selector: str):
+        self.click(selector)
+
+        option = self.page.get_by_role("option", name=option)
+        option.click()
 
 

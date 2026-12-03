@@ -1,8 +1,6 @@
 import requests
 import pytest
 from clients.api_manager import ApiManager
-from pages.login_page import CinescopeLoginPage
-from pages.review_page import CinescopeReviewPage
 from utils.data_generator import DataGenerator
 import random
 from resources.user_creds import SuperAdminCreds
@@ -15,7 +13,7 @@ from db_requester.db_helpers import DBHelper
 from dotenv import load_dotenv
 import os
 from common.tools import Tools
-from playwright.async_api import Page
+from playwright.sync_api import Page
 from pages.register_page import CinescopeRegisterPage
 from pages.review_page import CinescopeReviewPage
 from pages.login_page import CinescopeLoginPage
